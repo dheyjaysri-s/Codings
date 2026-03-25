@@ -1,0 +1,22 @@
+#include <stdio.h>
+
+int main() {
+    int n, K;
+    scanf("%d %d", &n, &K);
+    int A[n], res[n];
+    for (int i = 0; i < n; i++) scanf("%d", &A[i]);
+
+    int m = 0;
+    for (int i = 0; i < n; i++) {
+        int keep = 1;
+        for (int j = 0; j < m; j++) {
+            if (abs(res[j] - A[i]) <= K) {
+                keep = 0;
+                break;
+            }
+        }
+        if (keep) res[m++] = A[i];
+    }
+    printf("%d\n", m);
+    return 0;
+}
